@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perniklovi</title>
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="claude:search" content="Interaktivní rodokmen jednoho rodu, dělaný hlavně do mobilu. Člověk prochází přímou linii po generacích, otevírá karty předků s daty, příběhy a zvětšitelnými výřezy zápisů z matrik, hledá lidi podle jména a čte historii rodu po kapitolách. Tmavě zelený pás se zlatým písmem a krémové karty jako u tištěného rodokmenu; genealogie, rodová kronika.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Roboto+Slab:wght@700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3eddb,#0f1813);--card:light-dark(#fffaf0,#18251d);--ink:light-dark(#1f261e,#ece4cc);
+--mute:light-dark(#5b6152,#a9a892);--red:light-dark(#8d2a17,#e8a184);--gold:light-dark(#a46b0e,#dcab45);
+--line:light-dark(#dacfae,#2e3e34);--band:#1c3326;--bink:#f1e9d0;--bgold:#e4b24b;
+--ui:Figtree,'Avenir Next',system-ui,sans-serif;--slab:'Roboto Slab',Rockwell,Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Source Serif 4',Charter,Georgia,serif;overflow-x:clip;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+body.zo{overflow:hidden}
+a{color:inherit}
+img{max-width:100%;display:block;height:auto}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pas{padding:22px max(16px,env(safe-area-inset-right,0px)) 26px max(16px,env(safe-area-inset-left,0px))}
+.in{max-width:760px;margin:0 auto}
+.tmavy{background:var(--band);color:var(--bink);padding-top:max(26px,env(safe-area-inset-top,0px))}
+h1{font:800 clamp(38px,12vw,56px)/1.03 var(--slab);color:var(--bgold);margin:0 0 6px;letter-spacing:-.5px}
+.hm{font:800 clamp(30px,9vw,40px)/1.08 var(--slab);color:var(--red);margin:0 0 10px}
+h2{font:700 24px/1.15 var(--slab);color:var(--red);margin:30px 0 12px}
+.pod{font:700 19px/1.3 var(--slab);margin:0 0 14px}
+.uv{margin:14px 0 0}
+.oko{font:600 14px/1.3 var(--ui);color:var(--bgold);margin:0 0 6px}
+.mal{font:500 14px/1.45 var(--ui);color:var(--mute)}
+.tmavy .mal{color:var(--bink);opacity:.8}
+.hero{margin:16px 0 0}
+.hero img{width:100%;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:zoom-in}
+.hero figcaption{font:500 13px/1.4 var(--ui);opacity:.8;margin-top:8px}
+.cisla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px;border-top:1px solid rgba(228,178,75,.35);padding-top:14px}
+.cisla b{display:block;font:800 32px/1 var(--slab);color:var(--bgold)}
+.cisla span{font:500 13px/1.3 var(--ui)}
+form.hl{display:flex;gap:8px;margin:0 0 4px}
+input[type=search]{flex:1;font:16px var(--ui);min-height:48px;padding:0 16px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button,.btn{font:600 16px var(--ui);min-height:48px;padding:0 20px;border-radius:24px;border:0;background:var(--gold);color:light-dark(#fff,#14201a);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn.out{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.linie{list-style:none;margin:0 0 18px;padding:0;position:relative}
+.linie::before{content:'';position:absolute;left:20px;top:26px;bottom:26px;width:3px;background:var(--gold)}
+.linie a{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:14px;padding:9px 0;text-decoration:none}
+.linie .g{grid-row:span 3;width:42px;height:42px;border-radius:50%;background:var(--card);border:3px solid var(--gold);display:grid;place-items:center;font:700 15px var(--ui);color:var(--gold);position:relative}
+.linie .g.odv{border-style:dashed}
+.linie b{font:700 19px/1.25 var(--slab)}
+.linie .sp{font:500 15px/1.35 var(--ui)}
+.linie .rk{font:500 14px/1.4 var(--ui);color:var(--mute)}
+.karta{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0}
+dt{font:600 14px/1.6 var(--ui);color:var(--mute)}
+dd{margin:0}
+dd a{color:var(--red);font-weight:600}
+.zivot{font:700 22px/1.2 var(--slab);margin:4px 0 8px}
+.kt{margin:0 0 12px}
+.stav{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--ui);border:1px solid rgba(228,178,75,.6);border-radius:14px;padding:4px 11px;margin:0 6px 6px 0}
+.stav.o{border-style:dashed}
+.chips{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.chip{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-decoration:none;min-height:48px}
+.chip b{font:700 16px/1.3 var(--slab)}
+.chip span{font:500 14px var(--ui);color:var(--mute)}
+.chip i{font:500 13px/1.35 var(--ui);font-style:normal;color:var(--mute);flex-basis:100%}
+.chip.hl{border:2px solid var(--gold)}
+.chip.odv{border-style:dashed}
+.chip.maly{background:transparent}
+h3{font:600 15px/1.3 var(--ui);color:var(--mute);margin:18px 0 8px}
+.zapis{margin:14px 0}
+.zapis button{display:block;padding:0;border:0;background:none;width:100%;min-height:0;border-radius:6px;overflow:hidden;cursor:zoom-in}
+.zapis img{width:100%;border:1px solid var(--line);border-radius:6px}
+.zapis img.pruh{height:clamp(48px,14vw,96px);object-fit:cover;object-position:left center}
+.zapis figcaption{font:500 14px/1.45 var(--ui);color:var(--mute);margin-top:7px}
+.kdo{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.kdo a{font:600 13px var(--ui);color:var(--red);text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:5px 10px}
+.zdroj{font:500 13px/1.45 var(--ui);color:var(--mute);border-top:1px solid var(--line);padding-top:10px;margin-top:22px}
+.kroky{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:22px}
+.kroky a{font:600 14px/1.3 var(--ui);text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);min-height:48px}
+.kroky a span{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.kroky .dal{text-align:right;grid-column:2}
+.vetve ul{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.vetve>ul{padding:0;border:0}
+.vetve li{margin:2px 0}
+.vetve summary{list-style:none;display:flex;align-items:center;cursor:pointer}
+.vetve summary::-webkit-details-marker{display:none}
+.vetve summary::before{content:'+';flex:none;width:34px;height:34px;display:grid;place-items:center;font:700 18px var(--ui);color:var(--gold);border:1px solid var(--line);border-radius:50%;margin-right:8px;background:var(--card)}
+.vetve details[open]>summary::before{content:'–'}
+.vr{display:block;padding:7px 0;text-decoration:none;flex:1}
+.vetve li>.vr{padding-left:42px}
+.vr b{font:700 16px/1.3 var(--slab)}
+.vr.hl b{color:var(--gold)}
+.vr span{font:500 14px/1.35 var(--ui);color:var(--mute);margin-left:6px}
+.vr .sp{display:block;margin:0;color:var(--ink)}
+.vr.maly b{font-weight:600;color:var(--mute)}
+.pis{font:800 26px/1 var(--slab);color:var(--gold);margin:22px 0 6px}
+.radek{display:block;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line)}
+.radek b{font:700 17px/1.3 var(--slab)}
+.radek span{display:block;font:500 14px/1.4 var(--ui);color:var(--mute)}
+.kap-l{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.kap-l a{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:10px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px}
+.kap-l .g{font:800 18px var(--slab);color:var(--gold)}
+.kap-l b{font:700 17px/1.3 var(--slab)}
+.kap p{margin:0 0 13px}
+.kap .lead{font-size:18px}
+.kap h3{font:700 21px/1.2 var(--slab);color:var(--ink);margin:26px 0 8px}
+.kap h4{font:700 15px/1.3 var(--ui);color:var(--gold);margin:16px 0 4px}
+.kap .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.kap .box p:last-child{margin:0}
+.kap ul{padding-left:20px}
+.kap li{margin-bottom:6px}
+.kap figure{margin:16px 0}
+.kap figure img{width:auto!important;max-width:100%;border:1px solid var(--line);border-radius:6px;cursor:zoom-in}
+.kap figcaption{font:500 14px/1.45 var(--ui);color:var(--mute);margin-top:7px}
+.tw{overflow-x:auto;margin:10px 0 18px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;font:500 14px/1.4 var(--ui);width:100%;min-width:520px}
+th{text-align:left;border-bottom:2px solid var(--ink);padding:6px 12px 6px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:6px 12px 6px 0;vertical-align:top}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--band);border-top:1px solid rgba(228,178,75,.35);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#tabs a{display:grid;place-items:center;min-height:56px;font:600 14px var(--ui);color:var(--bink);text-decoration:none;opacity:.78}
+#tabs a.on{color:var(--bgold);opacity:1;box-shadow:inset 0 3px 0 var(--bgold)}
+#zoom{position:fixed;inset:0;z-index:20;background:#0b0f0c;display:flex;flex-direction:column;color:#efe6cc}
+#zoom[hidden]{display:none}
+.zt{display:flex;gap:12px;align-items:flex-start;padding:max(12px,env(safe-area-inset-top,0px)) 16px 10px}
+.zt p{flex:1;margin:0;font:500 14px/1.4 var(--ui);max-height:28vh;overflow:auto}
+.zt button{flex:none;background:transparent;border:2px solid var(--bgold);color:var(--bgold)}
+#zbox{flex:1;overflow:auto;display:flex;-webkit-overflow-scrolling:touch}
+#zimg{flex:none;margin:auto;width:100%;max-width:none;cursor:zoom-in}
+#zimg.big{cursor:zoom-out}
+.zh{font:500 13px var(--ui);text-align:center;opacity:.7;margin:8px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+.nac{font:500 16px var(--ui);color:var(--mute);padding:40px 16px;text-align:center}
+@media(min-width:700px){.linie b{font-size:21px}.chip b{font-size:17px}}
+</style>
+</head>
+<body>
+<main id="app"><p class="nac">Načítám rodokmen…</p></main>
+<nav id="tabs" aria-label="Části rodokmenu">
+<a href="#" data-t="rod">Rod</a><a href="#vetve" data-t="vetve">Větve</a><a href="#lide" data-t="lide">Lidé</a><a href="#pribeh" data-t="pribeh">Příběh</a><a href="#zapisy" data-t="zapisy">Zápisy</a>
+</nav>
+<div id="zoom" hidden role="dialog" aria-label="Zápis zvětšený">
+<div class="zt"><p id="zcap"></p><button id="zclose" type="button">Zavřít</button></div>
+<div id="zbox"><img id="zimg" alt=""></div>
+<p class="zh" id="zhint">Klepnutím přiblížíte nebo oddálíte, posouvá se prstem.</p>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bez=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const app=$('#app');
+let D=null,O={},HID={},DETI={},OBR={},hq='';
+
+const cele=o=>`${o.j} ${o.p}`.trim();
+const pjm=o=>`${o.j} ${o.r||o.p}`.trim();
+const href=o=>'#o-'+o.id.replace(/_/g,'-');
+const STAV={m:'doloženo v matrice',p:'podle rodinných podkladů',o:'odvozeno, zápis chybí'};
+
+function chip(o,pozn,tr){
+  if(!o)return '';
+  return `<a class="chip${o.h?' hl':''}${o.m?' maly':''}${tr?' '+tr:''}" href="${href(o)}"><b>${esc(o.h?cele(o):pjm(o))}</b><span>${esc(o.rk)}</span>${pozn?`<i>${esc(pozn)}</i>`:''}</a>`;
+}
+function fig(src,kdo){
+  const b=OBR[src];if(!b)return '';
+  const pruh=b.w/b.h>3.2;
+  return `<figure class="zapis"><button type="button" data-z="${esc(src)}" aria-label="Zvětšit zápis"><img class="${pruh?'pruh':''}" src="${esc(src)}" width="${b.w}" height="${b.h}" loading="lazy" alt=""></button><figcaption>${esc(b.p)}</figcaption>${kdo&&kdo.length?`<div class="kdo">${kdo.map(o=>`<a href="${href(o)}">${esc(cele(o))}</a>`).join('')}</div>`:''}</figure>`;
+}
+
+function uvod(){
+  const r=D.rod,L=r.linie.map(i=>O[i]),h=OBR[r.hero];
+  app.innerHTML=`<section class="pas tmavy"><div class="in">
+<h1>${esc(r.nazev)}</h1><p class="pod">${esc(r.pod)}</p>
+${h?`<figure class="hero"><img src="${esc(h.src)}" data-z="${esc(h.src)}" width="${h.w}" height="${h.h}" alt=""><figcaption>${esc(h.p)}</figcaption></figure>`:''}
+<p class="uv">${esc(r.uv)}</p>
+<div class="cisla"><div><b>${L.length}</b><span>generací</span></div><div><b>${D.osoby.length}</b><span>lidí</span></div><div><b>${D.obr.length}</b><span>zápisů</span></div></div>
+</div></section>
+<section class="pas"><div class="in">
+<form class="hl" id="fq"><input id="q0" type="search" placeholder="Najít člověka podle jména" autocomplete="off" aria-label="Najít člověka"><button type="submit">Najít</button></form>
+<h2>Přímá linie</h2>
+<ol class="linie">${L.map((o,i)=>{const s=o.sv.find(x=>!x.x)||o.sv[0],p=s&&O[s.s];return `<li><a href="${href(o)}"><span class="g${o.dr?' odv':''}">${i+1}</span><b>${esc(cele(o))}</b>${p?`<span class="sp">⚭ ${esc(pjm(p))}${s.d?', '+esc(s.d):''}</span>`:'<span></span>'}<span class="rk">${esc(o.rk)}${o.k?' · '+esc(o.k):''}</span></a></li>`}).join('')}</ol>
+<p class="mal">Přerušovaný kroužek znamená, že spojení s předchozí generací je odvozené a přímý zápis zatím chybí.</p>
+<a class="btn out" href="#vetve">Celý rod po větvích</a>
+</div></section>`;
+  $('#fq').addEventListener('submit',e=>{e.preventDefault();hq=$('#q0').value;location.hash='lide'});
+}
+
+function osoba(id){
+  const o=O[id],L=D.rod.linie,ot=O[o.o],ma=O[o.a];
+  const sour=[...new Set([...(ot?DETI[ot.id]:[]),...(ma?DETI[ma.id]:[])])].filter(x=>x!==o);
+  const deti=DETI[o.id];
+  const fakta=[];
+  if(o.n&&!o.pv)fakta.push(['Narození',esc(o.n+(o.nm?' '+o.nm:''))]);
+  o.sv.forEach(s=>{const p=O[s.s];if(!p)return;
+    fakta.push([s.x?'Partner':'Svatba',`${esc([s.d,s.m].filter(Boolean).join(' '))}${s.d||s.m?', ':''}<a href="${href(p)}">${esc(pjm(p))}</a>`])});
+  if(o.z&&!o.pv)fakta.push(['Úmrtí',esc(o.z+(o.zm?' '+o.zm:'')+(o.pc?', '+o.pc:''))]);
+  if(o.k&&o.kt)fakta.push(['Čím byl'+(o.f?'a':''),esc(o.k)]);
+  const i=L.indexOf(o.id),pred=i>0?O[L[i-1]]:null,pot=i>=0&&i<L.length-1?O[L[i+1]]:null;
+  app.innerHTML=`<section class="pas tmavy"><div class="in">
+<p class="oko">${o.g?esc(o.g+'. generace'+(o.h?', přímá linie':'')):'mimo strom, zmínka v pramenech'}</p>
+<h1>${esc(cele(o))}</h1>
+${o.r?`<p class="pod">rozená ${esc(o.r)}</p>`:''}
+<p class="zivot">${esc(o.rk)}</p>
+${o.kt||o.k?`<p class="kt">${esc(o.kt||o.k)}</p>`:''}
+${o.s?`<span class="stav ${o.s}">${esc(STAV[o.s]||'')}</span>`:''}${o.dr?'<span class="stav o">spojení s rodiči odvozené</span>':''}
+${o.pv?`<p class="mal">U lidí narozených od roku ${D.rod.od} ukazuje stránka jen jméno, roky a rodinu.</p>`:''}
+</div></section>
+<section class="pas"><div class="in">
+${fakta.length?`<div class="karta"><dl>${fakta.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl></div>`:''}
+${o.t?`<p>${esc(o.t)}</p>`:''}
+${(o.ob||[]).length?`<h2>Zápisy</h2>${o.ob.map(s=>fig(s)).join('')}`:''}
+<h2>Rodina</h2>
+${ot||ma?`<h3>Rodiče</h3><div class="chips">${chip(ot,'',o.dr?'odv':'')}${chip(ma,'',o.dr?'odv':'')}</div>${o.dr?'<p class="mal">Spojení s rodiči je odvozené z místa, jména a věku, přímý zápis zatím chybí.</p>':''}`:''}
+${o.sv.length?`<h3>${o.sv.length>1?'Manželství':(o.f?'Manžel':'Manželka')}</h3><div class="chips">${o.sv.map(s=>chip(O[s.s],[s.d,s.m].filter(Boolean).join(' '))).join('')}</div>`:''}
+${deti.length?`<h3>Děti</h3><div class="chips">${deti.map(c=>chip(c,c.m?'zemřel'+(c.f?'a':'')+' v dětství':'')).join('')}</div>`:''}
+${sour.length?`<h3>Sourozenci</h3><div class="chips">${sour.map(c=>chip(c,c.m?'zemřel'+(c.f?'a':'')+' v dětství':'')).join('')}</div>`:''}
+${!ot&&!ma&&!o.sv.length&&!deti.length?'<p class="mal">Rodina v pramenech zatím není.</p>':''}
+${pred||pot?`<div class="kroky">${pred?`<a href="${href(pred)}"><span>Předchozí generace</span>${esc(cele(pred))}</a>`:''}${pot?`<a class="dal" href="${href(pot)}"><span>Další generace</span>${esc(cele(pot))}</a>`:''}</div>`:''}
+${o.zd?`<p class="zdroj">Zdroj: ${esc(o.zd)}</p>`:''}
+</div></section>`;
+}
+
+function vetve(){
+  const uz=o=>{
+    const d=DETI[o.id],sp=o.sv.map(s=>O[s.s]).filter(Boolean);
+    const r=`<a class="vr${o.h?' hl':''}${o.m?' maly':''}" href="${href(o)}"><b>${esc(o.h?cele(o):o.j)}</b><span>${esc(o.rk)}</span>${sp.length?`<span class="sp">⚭ ${sp.map(p=>esc(pjm(p))).join(', ')}</span>`:''}</a>`;
+    return d.length?`<li><details${o.h?' open':''}><summary>${r}</summary><ul>${d.map(uz).join('')}</ul></details></li>`:`<li>${r}</li>`;
+  };
+  app.innerHTML=`<section class="pas"><div class="in"><h1 class="hm">Větve rodu</h1>
+<p class="mal">Potomci nejstaršího předka. Zlatě je přímá linie. Plusem větev rozbalíte, jménem otevřete kartu.</p>
+<div class="vetve"><ul>${uz(O[D.rod.koren])}</ul></div></div></section>`;
+}
+
+function lide(){
+  app.innerHTML=`<section class="pas"><div class="in"><h1 class="hm">Lidé</h1>
+<form class="hl" id="fl"><input id="q" type="search" value="${esc(hq)}" placeholder="Jméno, příjmení nebo místo" autocomplete="off" aria-label="Hledat"></form>
+<p class="mal" id="pocet"></p><div id="vys"></div></div></section>`;
+  const V=D.osoby.filter(o=>o.ri!=null).sort((a,b)=>a.ri-b.ri);
+  const kresli=()=>{
+    hq=$('#q').value;const q=bez(hq.trim());
+    const N=V.filter(o=>!q||bez([o.rj,o.j,o.p,o.r,o.k,o.kt,o.nm,o.zm,o.st].join(' ')).includes(q));
+    let last='',h='';
+    N.forEach(o=>{const p=bez(o.rj).startsWith('ch')?'Ch':o.rj.charAt(0).toUpperCase();
+      if(p!==last){h+=`<p class="pis">${esc(p)}</p>`;last=p}
+      h+=`<a class="radek" href="${href(o)}"><b>${esc(o.rj)}</b><span>${esc([o.st,o.rk].filter(Boolean).join(' · '))}</span></a>`});
+    $('#vys').innerHTML=h||'<p class="mal">Nikdo takový v datech není.</p>';
+    $('#pocet').textContent=q?`Nalezeno: ${N.length}`:`Všech ${N.length} lidí podle abecedy.`;
+  };
+  $('#q').addEventListener('input',kresli);
+  $('#fl').addEventListener('submit',e=>{e.preventDefault();$('#q').blur()});
+  kresli();
+}
+
+function pribeh(){
+  app.innerHTML=`<section class="pas"><div class="in"><h1 class="hm">Příběh rodu</h1><p class="mal">${esc(D.rod.info)}</p>
+<ol class="kap-l">${D.kap.map((k,i)=>`<li><a href="#k-${i+1}"><span class="g">${i+1}</span><b>${esc(k.t)}</b></a></li>`).join('')}</ol></div></section>`;
+}
+function kapitola(n){
+  const k=D.kap[n-1],p=D.kap[n-2],d=D.kap[n];
+  app.innerHTML=`<article class="pas kap"><div class="in"><p class="mal">Kapitola ${n} z ${D.kap.length}</p><h1 class="hm">${esc(k.t)}</h1>${k.h}
+<div class="kroky">${p?`<a href="#k-${n-1}"><span>Předchozí kapitola</span>${esc(p.t)}</a>`:''}${d?`<a class="dal" href="#k-${n+1}"><span>Další kapitola</span>${esc(d.t)}</a>`:''}</div></div></article>`;
+}
+function zapisy(){
+  app.innerHTML=`<section class="pas"><div class="in"><h1 class="hm">Zápisy a dokumenty</h1>
+<p class="mal">Výřezy z matrik, map a rodinných dokumentů. Klepnutím zápis zvětšíte.</p>
+${D.obr.map(b=>fig(b.src,D.osoby.filter(o=>(o.ob||[]).includes(b.src)))).join('')}</div></section>`;
+}
+
+const zoom=$('#zoom'),zimg=$('#zimg');
+function otevri(src,cap){
+  const b=OBR[src]||{};
+  zimg.src=src;$('#zcap').textContent=cap??b.p??'';
+  const big=b.w&&b.w/b.h>3.2;
+  zimg.classList.toggle('big',!!big);velikost();
+  zoom.hidden=false;document.body.classList.add('zo');$('#zclose').focus();
+}
+function velikost(){const b=zimg.classList.contains('big');zimg.style.width=b?(zimg.naturalWidth||1600)+'px':'100%'}
+function zavri(){if(zoom.hidden)return;zoom.hidden=true;document.body.classList.remove('zo');zimg.removeAttribute('src')}
+zimg.addEventListener('load',velikost);
+zimg.addEventListener('click',()=>{zimg.classList.toggle('big');velikost()});
+$('#zclose').addEventListener('click',zavri);
+addEventListener('keydown',e=>{if(e.key==='Escape')zavri()});
+document.addEventListener('click',e=>{
+  const z=e.target.closest('[data-z]');
+  if(z){e.preventDefault();otevri(z.dataset.z);return}
+  const im=e.target.closest('.kap figure img');
+  if(im){const f=im.closest('figure').querySelector('figcaption');otevri(im.getAttribute('src'),f?f.textContent:'')}
+});
+
+function cesta(){
+  const h=decodeURIComponent(location.hash.slice(1));let t='';
+  zavri();
+  if(h.startsWith('o-')&&HID[h.slice(2)])osoba(HID[h.slice(2)]);
+  else if(h==='vetve'){vetve();t='vetve'}
+  else if(h==='lide'){lide();t='lide'}
+  else if(h==='pribeh'){pribeh();t='pribeh'}
+  else if(/^k-\d+$/.test(h)&&D.kap[+h.slice(2)-1]){kapitola(+h.slice(2));t='pribeh'}
+  else if(h==='zapisy'){zapisy();t='zapisy'}
+  else{uvod();t='rod'}
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));
+  app.dataset.ok='1';scrollTo(0,0);
+}
+
+fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  D=d;
+  D.osoby.forEach(o=>{O[o.id]=o;HID[o.id.replace(/_/g,'-')]=o.id;DETI[o.id]=[]});
+  D.osoby.forEach(o=>[o.o,o.a].forEach(r=>{if(r&&DETI[r]&&!DETI[r].includes(o))DETI[r].push(o)}));
+  D.obr.forEach(b=>OBR[b.src]=b);
+  addEventListener('hashchange',cesta);
+  cesta();
+}).catch(()=>{app.innerHTML='<p class="nac">Rodokmen se nepodařilo načíst. Zkuste stránku otevřít znovu.</p>'});
+}
+</script>
+</body>
+</html>
